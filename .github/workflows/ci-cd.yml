@@ -83,11 +83,11 @@ jobs:
       - name: Julkinen savutesti
         run: |
           # Koko ketju: Nginx -> snippet /viikko5/ -> soketti -> Gunicorn -> Flask
-          curl -fsS --retry 5 --retry-delay 3 "http://school.krispy.fi/viikko5/health" | grep -qx "${{ github.sha }}"
-          curl -fsS "http://school.krispy.fi/viikko5/" | grep -q 'id="chat-form"'
+          curl -fsS --retry 5 --retry-delay 3 "http://$HOST/viikko5/health" | grep -qx "${{ github.sha }}"
+          curl -fsS "http://$HOST/viikko5/" | grep -q 'id="chat-form"'
           # Staattiset tiedostot alipolusta (Nginx alias)
-          curl -fsS -o /dev/null "http://school.krispy.fi/viikko5/static/app.js"
-          echo "Sovellus vastaa osoitteessa http://school.krispy.fi/viikko5/"
+          curl -fsS -o /dev/null "http://$HOST/viikko5/static/app.js"
+          echo "Sovellus vastaa osoitteessa http://$HOST/viikko5/"
 
       - name: cPouta koneen muisti ja cpu
         run: |
